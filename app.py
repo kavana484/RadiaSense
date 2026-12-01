@@ -53,7 +53,7 @@ classes = [
 MODEL_URL = "https://github.com/kavana484/RadiaSense/releases/download/v1.0/RadiaSense_ResNet50.pth"
 
 MODEL_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(_file_)),
+    os.path.dirname(os.path.abspath(__file__)),
     "RadiaSense_ResNet50.pth"
 )
 
