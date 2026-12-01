@@ -8,6 +8,7 @@ from PIL import Image
 import numpy as np
 import matplotlib.pyplot as plt
 import os
+import urllib.request
 
 # --------------------------------
 # 1. PAGE CONFIGURATION
@@ -49,7 +50,15 @@ classes = [
 # --------------------------------
 # 3. LOAD TRAINED RESNET50 MODEL
 # --------------------------------
+MODEL_URL = "https://github.com/kavana484/RadiaSense/releases/download/v1.0/RadiaSense_ResNet50.pth"
 
+MODEL_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(_file_)),
+    "RadiaSense_ResNet50.pth"
+)
+
+if not os.path.exists(MODEL_PATH):
+    urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
 @st.cache_resource
 def load_model():
 
@@ -61,17 +70,10 @@ def load_model():
     )
 
     state_dict = torch.load(
-        MODEL_PATH = os.path.join(
-            os.path.dirname(os.path.abspath(_fi
-            le)),
-            "RadiaSense_ResNet50.pth"
-        )
-        state_dict = torch.load(
-            MODEL_PATH,
+        MODEL_PATH,
             map_location=device,
             weights_only=True
         )
-    )
 
     model.load_state_dict(state_dict)
 
